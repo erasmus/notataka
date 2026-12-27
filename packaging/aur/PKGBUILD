@@ -19,8 +19,7 @@ install=notataka.install
 # The ring crate's assembly does not link with makepkg's LTO flags.
 options=(!lto)
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-# Filled in by updpkgsums once the tag exists.
-sha256sums=('SKIP')
+sha256sums=('6c10bb3feb69315bb47143ce803a35c7ef48bffecf4de701a93d7a465adecbd1')
 
 prepare() {
   cd "$pkgname-$pkgver"
