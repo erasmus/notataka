@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Advisories appear without any commit here, so also look once a week.
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+# Actions are pinned to a commit; Dependabot (.github/dependabot.yml) moves the pins.
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install GTK 4 development files and lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev pkg-config shellcheck desktop-file-utils xvfb
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo fmt --all -- --check
+      # --locked: build exactly what Cargo.lock says, and fail if it is stale.
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Under a display: the GTK tests fail in CI without one instead of
+      # passing as skipped.
+      - run: xvfb-run -a cargo test --workspace --locked
+      - run: shellcheck packaging/install-omarchy.sh packaging/setup.sh packaging/hooks/*
+      - run: python3 -m unittest discover -s packaging -p 'test_*.py'
+      - run: desktop-file-validate packaging/io.github.erasmus.notataka.desktop
+
+  # The oldest Rust that Cargo.toml's rust-version promises.
+  msrv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install GTK 4 development files
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev pkg-config
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: "1.92"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo check --workspace --all-targets --locked
+
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
+        with:
+          tool: cargo-audit
+      # Fails on a published vulnerability or a yanked crate in Cargo.lock.
+      - run: cargo audit --deny yanked

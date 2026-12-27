@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 1000 1000">
+  <!-- Notataka: the notched page in light grey on a dark square tile. Square
+       corners everywhere (Omarchy). Same geometry as the in-app mark
+       (crates/notataka/icons/scalable/actions/notataka-logo-symbolic.svg) and the bar
+       glyph (packaging/omarchy-plugin/NotatakaIcon.qml). -->
+  <rect width="1000" height="1000" fill="#16161e"/>
+  <g transform="translate(500 500) scale(.85) translate(-500 -500)">
+    <path fill="#ebebeb" d="M800 375v500H200V125h350v250z"/>
+  </g>
+</svg>

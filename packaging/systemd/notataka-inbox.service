@@ -1,0 +1,10 @@
+[Unit]
+Description=Notataka: adopt the Inbox (notataka inbox)
+# Every save in the Inbox folder starts this once, and a run with nothing to
+# adopt exits at once. Without this, six starts in ten seconds (editing an
+# Inbox note does that) fail the service and then the path unit for good.
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=@BIN@ inbox

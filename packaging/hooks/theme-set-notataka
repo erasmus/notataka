@@ -1,0 +1,3 @@
+#!/bin/bash
+# Ask Notataka to reload Omarchy colors.toml.
+pkill -USR1 -x notataka 2>/dev/null || true

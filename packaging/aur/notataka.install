@@ -1,0 +1,9 @@
+post_install() {
+  echo "Run 'notataka setup' to add the key binds, window rules and menu to Omarchy."
+  echo "It changes files in your home directory; 'notataka setup --dry-run' shows what."
+}
+
+pre_remove() {
+  echo "If you ran 'notataka setup', its settings are still in your home directory."
+  echo "To take them out, run 'notataka setup --remove' before removing the package."
+}

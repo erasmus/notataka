@@ -1,0 +1,29 @@
+---
+description: Document every feature internally and in public user docs
+alwaysApply: true
+---
+
+# Document every feature
+
+When you add or change user-visible behavior, update **both** docs in the same PR. Do not ship code-only.
+
+## Internal (agents and contributors)
+
+Keep the design document and agent-facing notes consistent with the code:
+
+- Design decisions: `docs/DESIGN.md`. State the decision and its reason, not the discussion behind it
+- Specs, plans, reviews and mockups are working notes: keep them in `.design/` in the primary checkout, which git ignores. Never commit them
+- README **Use**, **Behaviour worth knowing** and the **Status and roadmap** table if the surface area changed
+
+## Public (end users)
+
+Update `docs/user.md`. That file is the user manual: what Notataka is, how to install, how to capture, shortcuts, paths. No agent jargon, no crate layout, no “do not add GtkSourceView”.
+
+If the feature is something a person can press, type, or run, it belongs there the same day it lands.
+
+## Examples
+
+```
+# ❌ BAD — Ctrl+F shipped, docs still omit find
+# ✅ GOOD — key list in the app, README “Use”, and docs/user.md shortcuts all list Ctrl+F
+```

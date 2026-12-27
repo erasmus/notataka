@@ -1,0 +1,12 @@
+/target/
+**/*.rs.bk
+.idea/
+.vscode/
+.worktrees/
+.superpowers/
+.playwright-mcp/
+__pycache__/
+
+# Working notes (specs, plans, reviews, mockups) stay on the machine they were written on.
+.design/
+docs/superpowers/

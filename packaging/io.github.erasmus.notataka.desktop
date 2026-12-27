@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=Notataka
+GenericName=Notes
+Comment=Omarchy notes library
+Exec=notataka %f
+Icon=io.github.erasmus.notataka
+Terminal=false
+Categories=Office;TextEditor;
+MimeType=text/markdown;text/x-markdown;
+StartupWMClass=io.github.erasmus.notataka
+Actions=capture;ramble;library;panel;
+
+[Desktop Action capture]
+Name=Capture
+Exec=notataka capture
+
+[Desktop Action ramble]
+Name=Ramble
+Exec=notataka ramble
+
+[Desktop Action library]
+Name=Library
+Exec=notataka
+
+[Desktop Action panel]
+Name=Recents panel
+Exec=notataka panel

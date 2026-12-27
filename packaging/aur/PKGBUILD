@@ -1,0 +1,66 @@
+# Maintainer: Erasmus Hagen <1915920+erasmus@users.noreply.github.com>
+pkgname=notataka
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Instant Markdown notes for Omarchy, with voice rambles'
+arch=(x86_64 aarch64)
+url='https://github.com/erasmus/notataka'
+license=(MIT)
+depends=(gcc-libs glib2 glibc gtk4 hicolor-icon-theme libnotify pango python)
+makedepends=(cargo)
+optdepends=(
+  'voxtype: transcribe voice rambles'
+  'pipewire-audio: record voice rambles'
+  'wireplumber: unmute the microphone for a ramble'
+  'ffmpeg: import audio dropped into the Inbox'
+  'ollama: clean up transcripts on this machine'
+)
+install=notataka.install
+# The ring crate's assembly does not link with makepkg's LTO flags.
+options=(!lto)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# Filled in by updpkgsums once the tag exists.
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p notataka
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+  # The app crate's window tests need a display; the logic is all in core.
+  cargo test --frozen --release -p notataka-core
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  local id=io.github.erasmus.notataka
+  local share="$pkgdir/usr/share"
+  install -Dm755 target/release/notataka -t "$pkgdir/usr/bin"
+  install -Dm644 "packaging/$id.desktop" -t "$share/applications"
+  install -Dm644 packaging/fonts/NotatakaMark.ttf -t "$share/fonts/notataka"
+  local icon
+  for icon in packaging/icons/hicolor/*/apps/*; do
+    install -Dm644 "$icon" "$share/icons/${icon#packaging/icons/}"
+  done
+
+  # What `notataka setup` copies into the user's own configuration.
+  install -Dm755 packaging/setup.sh -t "$share/notataka"
+  install -Dm644 packaging/notataka_install.py -t "$share/notataka"
+  install -Dm644 packaging/hypr/*.lua -t "$share/notataka/hypr"
+  install -Dm755 packaging/hooks/theme-set-notataka -t "$share/notataka/hooks"
+  install -Dm644 packaging/systemd/* -t "$share/notataka/systemd"
+
+  install -Dm644 docs/user.md -t "$share/doc/$pkgname"
+  install -Dm644 LICENSE -t "$share/licenses/$pkgname"
+  install -Dm644 crates/notataka/icons/LICENSE "$share/licenses/$pkgname/LICENSE.phosphor"
+}

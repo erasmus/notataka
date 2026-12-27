@@ -1,0 +1,15 @@
+---
+description: Isolated worktrees; open PRs against main when work is done
+alwaysApply: true
+---
+
+# Isolated worktrees and PRs
+
+- Always implement in an isolated git worktree. Never edit the primary checkout. Do not ask whether to use a worktree.
+- Origin's default branch is `main`. Always open pull requests against `main`, never against `master` or the feature branch used for early pushes.
+- When the work is done, open a PR against `main` for the user to inspect. Do not wait to be asked.
+
+```bash
+git diff main...HEAD
+gh pr create --base main
+```

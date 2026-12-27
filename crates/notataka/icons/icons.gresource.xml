@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/erasmus/notataka/icons">
+    <file>scalable/actions/notataka-saved-symbolic.svg</file>
+    <file>scalable/actions/notataka-trash-symbolic.svg</file>
+    <file>scalable/actions/notataka-pin-symbolic.svg</file>
+    <file>scalable/actions/notataka-search-symbolic.svg</file>
+    <file>scalable/actions/notataka-more-symbolic.svg</file>
+    <file>scalable/actions/notataka-library-symbolic.svg</file>
+    <file>scalable/actions/notataka-folder-symbolic.svg</file>
+    <file>scalable/actions/notataka-plus-symbolic.svg</file>
+    <file>scalable/actions/notataka-transcript-symbolic.svg</file>
+    <file>scalable/actions/notataka-clean-symbolic.svg</file>
+    <file>scalable/actions/notataka-cloud-symbolic.svg</file>
+    <file>scalable/actions/notataka-close-symbolic.svg</file>
+    <file>scalable/actions/notataka-undo-symbolic.svg</file>
+    <file>scalable/actions/notataka-caret-right-symbolic.svg</file>
+    <file>scalable/actions/notataka-caret-down-symbolic.svg</file>
+    <file>scalable/actions/notataka-logo-symbolic.svg</file>
+    <file>scalable/actions/notataka-check-symbolic.svg</file>
+    <file>scalable/actions/notataka-warning-symbolic.svg</file>
+  </gresource>
+</gresources>

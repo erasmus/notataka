@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="100 100 800 800">
+  <!-- The Notataka mark: a page with its top-right corner notched out. One colour,
+       so the theme recolours it. Same geometry as packaging/omarchy-plugin/NotatakaIcon.qml. -->
+  <path fill="#2e3436" d="M800 375v500H200V125h350v250z"/>
+</svg>

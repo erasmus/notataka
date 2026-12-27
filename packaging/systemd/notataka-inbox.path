@@ -1,0 +1,9 @@
+[Unit]
+Description=Notataka: adopt files dropped into the Inbox folder
+
+[Path]
+PathChanged=@INBOX@
+Unit=notataka-inbox.service
+
+[Install]
+WantedBy=default.target
